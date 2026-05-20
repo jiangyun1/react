@@ -1,0 +1,366 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+body {
+  background-color: #4d4d4d;
+}
+
+.w {
+  width: 100%;
+  margin: 0 auto;
+}
+.suwrap {
+  height: 100vh;
+  position: relative;
+}
+/* 地图区域样式 */
+#map {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+}
+/* logo区域样式 */
+.suwrap .logo {
+  width: 100%;
+  height: 96px;
+}
+
+.suwrap .logo .headbj {
+  width: 100%;
+  height: 96px;
+  left: 0;
+  top: 0;
+}
+
+.suwrap .logo img {
+  position: absolute;
+  left: 40px;
+  top: 19px;
+}
+
+.suwrap .logo .su {
+  position: absolute;
+  left: 30px;
+  top: 16px;
+  width: 222px;
+}
+/* 按钮区域样式 */
+
+.suwrap .pause {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  left: 8px;
+  bottom: 100px;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.suwrap .play {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  left: 32px;
+  bottom: 100px;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+#pause {
+  opacity: 1;
+}
+
+#pause::before,
+#play::before {
+  visibility: hidden;
+  content: attr(content);
+  font-family: 'Roboto';
+  font-size: 10px;
+  height: 22px;
+  line-height: 22px;
+  white-space: pre;
+  text-align: left;
+  position: absolute;
+  color: #fff;
+  padding: 0px 4px;
+  border-radius: 2px;
+  z-index: 100;
+  background-color: rgba(0, 0, 0, .75);
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translate(-50%);
+  opacity: 0;
+  transition-delay: 2s;
+}
+
+#pause::after,
+#play::after {
+  visibility: hidden;
+  content: '';
+  position: absolute;
+  z-index: 100;
+  width: 0;
+  height: 0;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translate(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 4px solid rgba(0, 0, 0, .75);
+  opacity: 0;
+  transition-delay: 2s;
+}
+
+#pause:hover::before,
+#play:hover::before {
+  visibility: visible;
+  opacity: 1;
+}
+
+#pause:hover::after,
+#play:hover::after {
+  visibility: visible;
+  opacity: 1;
+}
+
+#play {
+  opacity: 0;
+}
+
+/* 缩略图区域样式 */
+.suwrap .carousel  {
+  display: flex;
+  justify-content: flex-start;
+  position: absolute;
+  width: 714px;
+  height: 88px;
+  left: 8px;
+  bottom: 8px;
+  background: rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+
+.suwrap .carousel ul {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  list-style: none;
+  min-width: 1600px;
+  height: 88px;
+  margin-left: 8px;
+  left: 0;
+  top: 0;
+}
+
+.suwrap .carousel ul li {
+  position: relative;
+  width: 154px;
+  height: 56px;
+  margin-left: 8px;
+  background: rgba(17, 17, 17, 0.3);
+  border: 0.5px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0px 4px 7px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(2.5px);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  color: #fff;
+  z-index: 3;
+}
+
+.carousel ul li span {
+  position: absolute;
+  /* display: flex; */
+  left: 8px;
+  bottom: 12px;
+  /* color: #fff; */
+  font-family: 'HarmonyOS Sans SC';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 10px;
+}
+
+
+.suwrap .carousel ul li:nth-child(1) {
+  background-image: url('../public/assets/image/city1.png');
+
+  /* background: url('../public/assets/image/city1.png'); */
+  background-size: cover;
+
+}
+
+.suwrap .carousel ul li:nth-child(2) {
+  background: url('../public/assets/image/city2.png');
+  background-size: cover;
+
+}
+
+.suwrap .carousel ul li:nth-child(3) {
+  background: url('../public/assets/image/city3.png');
+  background-size: cover;
+}
+
+.suwrap .carousel ul li:nth-child(4) {
+  background: url('../public/assets/image/city4.png');
+  background-size: cover;
+}
+
+.suwrap .carousel ul li:nth-child(5) {
+  background: url('../public/assets/image/city5.png');
+  background-size: cover;
+}
+.suwrap .carousel ul li:nth-child(6) {
+  background: url('../public/assets/image/city6.png');
+  background-size: cover;
+}
+.suwrap .carousel ul li:nth-child(7) {
+  background: url('../public/assets/image/city7.png');
+  background-size: cover;
+}
+
+.suwrap .carousel ul li:nth-child(8) {
+  background: url('../public/assets/image/city8.png');
+  background-size: cover;
+}
+
+.suwrap .carousel ul li:nth-child(9) {
+  background: url('../public/assets/image/city9.png');
+  background-size: cover;
+}
+
+.suwrap .carousel ul li:nth-child(10) {
+  background: url('../public/assets/image/city10.png');
+  background-size: cover;
+}
+
+.suwrap .carousel ul li:nth-child(11) {
+  background: url('../public/assets/image/city11.png');
+  background-size: cover;
+}
+
+.suwrap .carousel ul li:nth-child(12) {
+  background: url('../public/assets/image/city4.png');
+  background-size: cover;
+}
+
+.suwrap .carousel ul li:nth-child(13) {
+  background: url('../public/assets/image/city5.png');
+  background-size: cover;
+}
+
+/* 进度条 */
+.carousel ul li div.progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: rgba(0, 255, 0, 0.2);
+  z-index: 99;
+  color: #00FF00 !important;
+  animation: progress 10s linear 1;
+}
+
+@keyframes progress {
+  to {
+    width: 100%;
+  }
+}
+
+/* 滑杆 */
+.carousel .scroll-wrap {
+  position: absolute;
+  bottom: 0px;
+  left: 16px;
+  height: 25px;
+  width: 698px;
+  background-color:transparent;
+  z-index: 9;
+}
+
+.carousel .scroll-wrap .scroll {
+  position: absolute;
+  bottom: 6px;
+  width: 104px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  display: none;
+  z-index: 10;
+}
+
+/* 展开收起区域样式 */
+.suwrap .open {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 16px;
+  height: 88px;
+  left: 726px;
+  bottom: 8px;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.suwrap .shrink {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 16px;
+  height: 88px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 99;
+  background: rgba(0, 0, 0, 0.8);
+  opacity:0;
+}
+
+/* 信息区域样式 */
+.suwrap .info {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 614px;
+  height: 22px;
+  padding: 0 5px 0 0;
+  right: 8px;
+  bottom: 8px;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.suwrap .info div {
+  height: 10px;
+  font-family: 'HarmonyOS Sans SC';
+  font-style: normal;
+  margin-left: 5px;
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 100%;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.suwrap .info div .maplife {
+  display: inline-block;
+  width: 53px;
+  height: 10px;
+  background: linear-gradient(90deg, #00FF00 0%, rgba(0, 255, 0, 0.1) 100%);
+}
+
+.active {
+  border: 0.5px solid #00FF00 !important; 
+}
+
+.mapboxgl-ctrl {
+  display: none !important;
+}
+
+

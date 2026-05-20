@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://api.mapbox.com/mapbox-gl-js/v2.9.2/mapbox-gl.css" rel="stylesheet">
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.9.2/mapbox-gl.js"></script>
+  <link rel="stylesheet" href="./css/index.css">
+  <title>su screen display</title>
+</head>
+
+<body>
+  <div class="suwrap w">
+    <!-- 地图 -->
+    <div id="map">
+    </div>
+    <!-- logo -->
+    <div class="logo">
+      <img class="headbj" src="./assets/image/Group 2608958.png" alt="">
+      <img class='su' src="./assets/image/SU.png" alt="" />
+    </div>
+    <!-- 按钮区域 -->
+    <div class="pause" id="pause" content="暂停">
+      <img src="./assets/image/pause.png" alt="" />
+    </div>
+    <div class="play" id="play" content="播放">
+      <img src="./assets/image/play.png" alt="" />
+    </div>
+
+    <!-- 缩略图区域 -->
+    <div class="carousel" id="carousel">
+      <ul id="ul">
+      </ul>
+      <!-- 滑杆 -->
+      <div class="scroll-wrap">
+        <div class="scroll" id="scroll">
+        </div>
+      </div>
+    </div>
+    <!-- 展开收起区域 -->
+    <div class="open" id="open">
+      <img src="./assets/image/arrow-right.png" alt="">
+    </div>
+    <div class="shrink" id="shrink">
+      <img src="./assets/image/arrow-left.png" alt="">
+    </div>
+    <!-- 信息区域 -->
+    <div class="info" id="info">
+      <div>
+        <span>中心位置：</span>
+        <span id="coords">120.3490 30.1808</span>
+      </div>
+      <div>
+        <span>显示层级：</span>
+        <span id="currentZoom">7</span>
+      </div>
+      <div>
+        <span>最新数据：</span>
+        <span>2022-12-17 23：12</span>
+      </div>
+      <div>
+        <span>地图寿命（天）：</span>
+        <span>0</span>
+        <span class="maplife"></span>
+        <span>30</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    mapboxgl.accessToken = 'pk.eyJ1Ijoiaml5ZXdlbiIsImEiOiJjbGIwNTNya2IxZnNuM25ucHA4N3Z4dWJuIn0.ZAhnDshInudonuR1kweCBg';
+    const map = new mapboxgl.Map({
+      container: 'map',
+      zoom: 7,
+      minZoom: 4,
+      maxZoom: 18,
+      center: [120.2000, 30.2666],
+      style: 'mapbox://styles/mapbox/dark-v10'
+    });
+
+
+    map.on('load', () => {
+      addData(data[0])
+    })
+
+    function getCoords() {
+      let { lng, lat } = map.getCenter()
+      lng = lng.toFixed(4)
+      lat = lat.toFixed(4)
+      $('#coords').text(`${lng} ${lat}`)
+    }
+
+    map.on('zoom', () => {
+      getCoords()
+      let currentZoom = Math.round(map.getZoom())
+      $('#currentZoom').text(`${currentZoom}`)
+    })
+
+    map.on('move', () => {
+      getCoords()
+    })
+  </script>
+  <script src="./js/jquery.min.js"></script>
+  <script src="./js/index.js"></script>
+</body>
+
+</html>

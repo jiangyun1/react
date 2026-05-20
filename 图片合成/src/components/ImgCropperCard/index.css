@@ -1,0 +1,23 @@
+.upload-btn{
+  position: relative;
+}
+
+.upload-btn .btn-file{
+  background-color: red;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 80px;
+  opacity: 0;
+  z-index: 1;
+} 
+
+.finish-crop{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.finish-crop img{
+  max-width: 100%;
+}

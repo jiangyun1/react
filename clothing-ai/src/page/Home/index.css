@@ -1,0 +1,52 @@
+.img-card-item{
+  position: relative;
+}
+
+.img-content{
+  width: 400px;
+  height: 400px;
+  margin-right: 10px;
+  border:1px solid rgb(86, 86, 86);
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.card-footer{
+  padding:5px 40px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.card-footer button{
+  background-color: #fff;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  padding:2px 16px;
+  cursor: pointer;
+}
+.card-footer .btn:hover{
+  background-color: rgb(235, 235, 235);
+}
+.card-footer .btn:active{
+  background-color: rgb(182, 182, 182);
+}
+.App-header{
+  text-align: center;
+}
+.App-header .desc{
+  display: inline-block;
+  text-align: left;
+  font-size: 14px;
+  padding-bottom: 20px;
+}
+.App-header h4{
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.hide{
+  /* position: absolute; */
+  display: none;
+}
+

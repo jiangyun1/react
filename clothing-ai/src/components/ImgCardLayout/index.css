@@ -1,0 +1,9 @@
+.img-card-layout{
+  width: 1220px;
+  margin:0 auto;
+  display: flex;
+  /* background-color: aqua; */
+  justify-content: center;
+  padding:10px 10px 20px 20px;
+  border:1px solid rgb(54, 53, 53)
+}

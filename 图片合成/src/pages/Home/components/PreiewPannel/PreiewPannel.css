@@ -1,0 +1,31 @@
+.preview-pannel {
+  padding: 24px 40px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-swiper {
+  margin: 0 auto;
+  border: 1px dashed #ddd;
+  box-sizing: content-box;
+  width: 300px;
+  height: 300px;
+  border: 1px dashed #1677ff;
+  background-size: 100% 100%;
+  background-position: 50%;
+  background-repeat: no-repeat;
+}
+
+.ant-carousel .slick-dots li button {
+  background: #000 !important;
+}
+
+.ant-carousel .slick-dots li.slick-active button {
+  background: #1677ff !important;
+}
+
+.exportStyle{
+  position: absolute;
+  top: 9999999999999999999999px;
+}

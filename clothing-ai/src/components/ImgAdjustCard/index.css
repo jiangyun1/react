@@ -1,0 +1,33 @@
+.img-card-adjust .img-content{
+  
+  position: 'relative';
+  z-index: 99;
+}
+
+.img-content-mask{
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border:1px solid rgb(86, 86, 86);
+  top: 0;
+  left: 0;
+  background-size: 100%;
+  background-repeat: no-repeat;
+  
+}
+
+.img-content-mask.img-content-front{
+  background-image: url(../../images/bg_1.png);
+}
+
+.img-content-mask.img-content-back{
+  background-image: url(../../images/bg_2.png);
+}
+
+.card-footer .btn.active{
+  color: #fff;
+  background-color: black;
+}
+.img-card-adjust{
+  /* background-color: black; */
+}
